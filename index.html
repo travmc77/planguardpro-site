@@ -28,6 +28,7 @@ a{text-decoration:none}
 .dark :focus-visible,footer :focus-visible{outline-color:var(--mint)}
 .skip{position:fixed;left:15px;top:-100px;z-index:50;padding:12px 21px;background:var(--mint);border-radius:8px}
 .skip:focus{top:20px}
+.skip:not(:focus){clip-path:inset(100%)}
 .wrap{width:min(86%,1344px);margin-inline:auto}
 .ic{width:20px;height:20px;flex:none;vertical-align:middle}
 .dark,footer{background:var(--navy);color:white;--paper:var(--navy)}
@@ -646,6 +647,118 @@ footer .wrap{font-size:14px;gap:19px}
  #draft .draftTip button{padding-inline:5px}
  #markEdit .markActions{gap:4px}
  #draft .draftTip{padding:7px 10px}
+}
+#facility {background:var(--mist);border-top:1px solid var(--edge);--fac-color:#215bb1;--fac-tint:#2668d22b}
+#facility[data-layer="restricted"] {--fac-color:#b6382a;--fac-tint:#cc413333}
+#facility[data-layer="work"] {--fac-color:#00796c;--fac-tint:#139d8e35}
+#facility[data-layer="disruption"] {--fac-color:#96570a;--fac-tint:#f7ae354d}
+#facility .intel-head {margin-bottom:28px}
+#facility .intel-head p {max-width:560px}
+.fac-demo {background:white;border:1px solid #cadae1;border-radius:17px;overflow:hidden;box-shadow:0 14px 36px #122e4110}
+.fac-bar,.fac-bar>div,.fac-toolbar,.fac-toolbar>div,.fac-bar button,.fac-toolbar button,.fac-key,.fac-key span,.fac-outcome {display:flex;align-items:center}
+.fac-bar,.fac-toolbar {justify-content:space-between;gap:14px}
+.fac-bar {padding:10px 24px;color:white;background:#0c2a40}
+.fac-bar>div {gap:12px}
+.fac-bar>div .ic {color:var(--mint);width:24px;height:24px}
+.fac-bar strong {font-size:18px;letter-spacing:-.025em}
+.fac-bar span {font-size:14px;color:#d5e5ef;border-left:1px solid #638196;padding-left:13px}
+.fac-bar button {gap:7px;color:#c4f8ed;min-height:40px;padding-inline:6px;font-size:14px;font-weight:640}
+.fac-bar button:hover {color:white}
+.fac-bar .ic {width:17px;height:17px}
+.fac-bar button:focus-visible {outline-color:var(--mint)}
+.fac-toolbar {padding:13px 24px;border-bottom:1px solid var(--edge)}
+.fac-toolbar>div {gap:3px;background:#eef4f6;border-radius:10px;padding:4px}
+.fac-toolbar button {padding:10px 17px;gap:8px;border-radius:7px;font-size:15px;font-weight:650;color:var(--muted);justify-content:center}
+.fac-toolbar button:hover {color:var(--teal)}
+.fac-toolbar button[aria-pressed=true] {color:#fff;background:var(--teal)}
+.fac-toolbar p,.fac-key,#fac-sample-note {font-size:14px;color:var(--muted)}
+.fac-body {display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,31%,414px)}
+.fac-floor {display:flex;flex-direction:column;justify-content:center;min-width:0}
+.fac-map {position:relative;isolation:isolate;margin:auto 8px;container-type:inline-size}
+.fac-map>svg {display:block;height:auto;width:100%}
+.fac-map .fac-pick {position:absolute;display:flex;align-items:start;justify-content:end;box-shadow:inset 0 0 0 1.5px transparent}
+.fac-map .fac-pick[aria-pressed=true] {background:var(--fac-tint);box-shadow:inset 0 0 0 clamp(1.5px,.34cqw,3px) var(--fac-color)}
+.fac-pick[aria-pressed=true]::after {content:attr(data-pin);color:white;background:var(--fac-color);border:1.5px solid white;border-radius:50%;display:grid;place-items:center;margin:.6cqw;font-size:clamp(9px,1.6cqw,15px);font-weight:700;width:clamp(14px,3.4cqw,32px);aspect-ratio:1;box-shadow:0 1px 4px #0f38534a;line-height:1}
+.fac-map .fac-pick:is([data-room="204"],[data-room="205"],[data-room="206"]) {align-items:end}
+.fac-map .fac-pick[data-room="200"] {align-items:center;justify-content:start;padding-left:5%}
+@media(hover:hover) {
+  .fac-map .fac-pick:hover {outline:2px dashed var(--fac-color);outline-offset:-2px}
+  .fac-map .fac-pick[aria-pressed=false]:hover {background:var(--fac-tint)}
+}
+.fac-map .fac-pick:focus-visible {outline:3px solid var(--navy);outline-offset:-5px;z-index:1}
+.fac-key {border-top:1px solid var(--edge);padding:14px 24px;gap:24px;font-size:13px;font-weight:550}
+.fac-key span {gap:7px}
+.fac-key span:not(:last-child)::before {content:"";width:11px;height:11px;background:#fff;border:1px solid #9caeb9;border-radius:3px}
+.fac-key #fac-key-active::before {background:var(--fac-color);border-color:var(--fac-color)}
+.fac-key .fac-count {margin-left:auto;font-weight:650;color:var(--ink)}
+.fac-panel {min-width:0;border-left:1px solid var(--edge);padding:clamp(20px,2vw,32px);background:#f9fbfc;display:flex;flex-direction:column;justify-content:center}
+.fac-role {font-size:11px;letter-spacing:.1em;font-weight:750;color:var(--teal);text-transform:uppercase}
+.fac-panel h3 {font-size:clamp(22px,1.8vw,27px);letter-spacing:-.035em;line-height:1.2;margin:7px 0 2px;text-wrap:pretty}
+.fac-panel label {display:block;font-weight:650;font-size:14px;margin-top:16px}
+.fac-panel select,.fac-panel textarea {border:1px solid #b8cdd6;background:white;color:var(--ink);border-radius:7px;padding:9px 10px;display:block;font:normal 15px/1.4 var(--font);width:100%;min-height:43px;margin-top:5px}
+.fac-panel textarea {resize:vertical;min-height:84px}
+.fac-panel select {appearance:none;-webkit-appearance:none;padding-right:31px;cursor:pointer;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' stroke='%23102d41' fill='none' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/18px}
+.fac-panel .btn {width:100%;font-size:15px;min-height:46px;padding-inline:8px;margin-top:20px}
+.fac-outcome {font-size:14px;color:var(--fac-color);gap:10px;margin:19px 0;flex-wrap:wrap;font-weight:640}
+.fac-outcome strong {border-radius:6px;background:var(--fac-tint);padding:5px 9px;font-size:13px;color:var(--ink)}
+#fac-result p {font-size:15px;color:var(--muted);overflow-wrap:anywhere;white-space:pre-line;margin-top:8px}
+#fac-selection:focus {outline:none}
+#fac-result #fac-context {font-size:14px;margin:16px 0 10px;padding-top:15px;border-top:1px solid var(--edge)}
+#fac-sample-note {margin-top:16px;font-size:13px}
+@media(max-width:990px) {
+  .fac-toolbar button {font-size:14px;padding-inline:11px}
+  .fac-body {grid-template-columns:minmax(0,1fr) 318px}
+  .fac-map {margin-inline:0}
+  .fac-panel {padding:18px}
+  .fac-key {padding:11px 15px;gap:13px}
+  .fac-toolbar p {font-size:13px;text-align:right}
+}
+@media(max-width:840px) {
+  .fac-body {display:block}
+  .fac-panel {border:0;border-top:1px solid var(--edge);padding:22px}
+  .fac-panel select,.fac-panel textarea {font-size:16px}
+  .fac-map {width:100%}
+  .fac-toolbar {padding:10px 14px}
+  #fac-edit {display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding-top:16px}
+  .fac-panel label,.fac-panel .btn {margin:0}
+  .fac-panel .btn {align-self:end;min-height:43px}
+  #fac-edit label:has(textarea) {grid-column:2;grid-row:1 / span 2}
+  #fac-edit textarea {height:calc(100% - 26px)}
+  #fac-edit:has(#fac-kind-label:not([hidden])) .btn {grid-column:span 2}
+}
+@media(max-width:660px) {
+  #facility .intel-head {margin-bottom:20px}
+  #facility h2 {font-size:clamp(28px,7.6vw,36px)}
+  #facility .eyebrow {letter-spacing:.08em;font-size:10px}
+  .fac-demo {border-radius:12px}
+  .fac-bar {padding:9px 12px;gap:8px}
+  .fac-bar>div {display:grid;grid-template-columns:auto 1fr;gap:0 9px}
+  .fac-bar>div .ic {grid-row:span 2}
+  .fac-bar strong {font-size:15px}
+  .fac-bar span {border:none;padding:0;font-size:12px}
+  .fac-toolbar {display:block;text-align:center;padding:10px 9px 8px}
+  .fac-toolbar p {text-align:center;margin-top:9px}
+  .fac-toolbar button {padding:10px 2px;flex:1;font-size:13px;min-height:42px;gap:5px}
+  .fac-toolbar button .ic {display:none}
+  .fac-key {padding:10px;font-size:12px;gap:10px}
+  .fac-key span {gap:4px}
+  .fac-panel {padding:18px 14px}
+  #fac-edit {display:flex;flex-direction:column;gap:13px}
+  #fac-edit textarea {height:auto}
+  #fac-edit .btn {min-height:46px}
+  #fac-sample-note {font-size:12px}
+}
+@media(max-width:390px) {
+  .fac-key span:nth-child(2) {display:none}
+  .fac-toolbar button {font-size:12px}
+  .fac-toolbar p {font-size:12px}
+  .fac-bar>div .ic {display:none}
+  .fac-bar>div {display:block}
+  .fac-bar span {display:block}
+}
+@media(max-width:560px) {
+  .fac-map .facplan-room {font-size:17px;letter-spacing:.1px}
+  .fac-map .facplan-no {font-size:29px}
 }</style>
 </head>
 <body id="top">
@@ -656,6 +769,7 @@ footer .wrap{font-size:14px;gap:19px}
 <nav aria-label="Main" id="links">
 <div class="drop"><button class="navbutton" aria-expanded="false" aria-controls="tools" id="platform">Platform <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <div id="tools" hidden><button data-feature="plan" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.75h18v18.5H3zM3 12h5m3 0h4m-2-9v9m5 0h3m-11 0v9m0-3h5m3 0h3M6 8h2M6 6v2"/></svg><span>Drawings</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-feature="rfi" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 15H7l-4.5 4V5a2 2 0 0 1 2-2H16a2 2 0 0 1 2 2v8m3.5-4v12.5L18 18h-7m-4-10.5h6m-6 3.5h4"/></svg><span>RFIs & submittals</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-feature="inspect" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4" width="15" height="18" rx="2"/><rect x="8.5" y="2" width="7" height="4" rx="1" fill="var(--paper,white)"/><path d="m8 13 2.6 2.6L16 10"/></svg><span>Inspections</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-feature="schedule" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="16.5" rx="2"/><path d="M7 2v5M17 2v5M3 9h18M6 13h5m1 4h5"/></svg><span>Scheduling</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-feature="closeout" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4a1.5 1.5 0 0 1 1.5-1.5H10L13 6h7a1.5 1.5 0 0 1 1.5 1.5v11a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V7h19M8.5 14l2.4 2.4 4.7-5"/></svg><span>Closeout</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button data-feature="ask" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4c.8 6.6 2 8 8 9-6 1-7.3 2.3-8 8-.9-5.7-2.2-7-8-8 5.8-1 7-2.4 8-9ZM18.5 2q.4 4 3.5 4.5-3.1.5-3.5 4Q18 7 15 6.5 18 6 18.5 2Z"/></svg><span>Ask project</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+<a href="#facility"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V6l9-3v18m0-12h7v12M7 9h2m-2 4h2m-2 4h2m7-4h1m-1 4h1"/></svg><span>Facility dashboard</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <a href="#pre-submittal"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="19" height="18" rx="2"/><path d="M2.5 9H21M9 9V21M15.5 9V21M2.5 15H21"/></svg><span>Pre-submittal Review</span><b>Beta</b></a></div></div>
 <a href="#intelligence">Drawing intelligence</a><a href="#workflows">Workflows</a><a href="#teams">Who it’s for</a><a href="#faq">FAQ</a>
 </nav>
@@ -4439,6 +4553,285 @@ footer .wrap{font-size:14px;gap:19px}
   </div>
 </details>
 </section>
+<section id="facility" aria-labelledby="facility-title">
+  <div class="wrap section">
+    <div class="intel-head">
+      <div>
+        <div class="eyebrow">Interactive sample · Optional module</div>
+        <h2 id="facility-title">Facility dashboard.</h2>
+      </div>
+      <p>Try coordinating work in an occupied clinic. Mark when rooms are available, or show the facility team where construction will affect access.</p>
+    </div>
+    <div class="fac-demo">
+      <div class="fac-bar">
+        <div><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V6l9-3v18m0-12h7v12M7 9h2m-2 4h2m-2 4h2m7-4h1m-1 4h1"/></svg> <strong>Westbrook Clinic</strong><span>Level 2 · A2.1</span></div>
+        <button type="button" id="fac-reset" aria-label="Reset facility sample"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Reset</button>
+      </div>
+      <div class="fac-toolbar">
+        <div role="group" aria-label="Facility example">
+          <button type="button" id="fac-open" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="16.5" rx="2"/><path d="M7 2v5M17 2v5M3 9h18M6 13h5m1 4h5"/></svg> Room availability</button>
+          <button type="button" id="fac-impact" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.75h18v18.5H3zM3 12h5m3 0h4m-2-9v9m5 0h3m-11 0v9m0-3h5m3 0h3M6 8h2M6 6v2"/></svg> Impact notice</button>
+        </div>
+        <p id="fac-tip">Select one or more spaces on the plan.</p>
+      </div>
+      <div class="fac-body">
+        <div class="fac-floor">
+          <div class="fac-map" role="group" aria-label="Select spaces on floor plan A2.1" aria-describedby="fac-tip">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="facplan-title facplan-desc">
+  <title id="facplan-title">Outpatient clinic · Level 2 floor plan</title>
+  <desc id="facplan-desc">Fictional plan. Exam 201, Exam 202 and Treatment 203 face Consult 204, Clean supply 205 and Exam 206 across a corridor. A stair and staff area are at the east end.</desc>
+  <style>
+    .facplan-wall { fill:#dce3e7;stroke:#4b5e6b;stroke-width:1.55;stroke-linejoin:round }
+    .facplan-frame { fill:#fff;stroke:#556875;stroke-width:1.35 }
+    .facplan-line { fill:none;stroke:#7d909d;stroke-width:1.05;stroke-linejoin:round }
+    .facplan-fit { fill:#f7f9fa;stroke:#84949e;stroke-width:1.15;stroke-linejoin:round }
+    .facplan-edge { fill:none;stroke:#5d717f;stroke-width:1.3;stroke-linejoin:round }
+    .facplan-axis { fill:none;stroke:#b0bec6;stroke-width:.85;stroke-dasharray:24 4 4 4 }
+    .facplan-dim { fill:none;stroke:#8c9ba4;stroke-width:.8 }
+    .facplan-type { font-family:Arial,Helvetica,sans-serif;text-anchor:middle;fill:#243e50 }
+    .facplan-no { font-size:27px;font-weight:700;letter-spacing:.4px }
+    .facplan-room { font-size:15px;font-weight:700;letter-spacing:.65px }
+    .facplan-small { font-size:11px;font-weight:600;letter-spacing:1px;fill:#576e7e }
+    .facplan-micro { font-size:10px;letter-spacing:.65px;fill:#6a818f }
+  </style>
+  <defs>
+    <pattern id="facplan-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#e2e7ea"/>
+      <path d="M0 0V6" stroke="#94a2ac" stroke-width="1.65"/>
+    </pattern>
+    <g id="facplan-pier">
+      <rect x="-7" y="-7" width="14" height="14" fill="#526574"/>
+      <path d="M-4-4H4M0-4V4M-4 4H4" fill="none" stroke="#fff" stroke-width="1.25"/>
+    </g>
+    <g id="facplan-glass">
+      <rect class="facplan-frame" width="100" height="10" y="-5"/>
+      <path class="facplan-line" d="M0-1H100M0 1H100M3-5V5M97-5V5M48-5V5M52-5V5"/>
+      <path class="facplan-edge" d="M-3-6H103M-3 6H103"/>
+    </g>
+    <g id="facplan-shell">
+      <path d="M24 24H936V32H24Z" fill="url(#facplan-hatch)" stroke="#4b5e6b" stroke-width="1.55"/>
+      <path class="facplan-wall" d="M24 32H32V220H24ZM246 32H254V220H246ZM468 32H476V220H468ZM726 32H734V220H726ZM928 32H936V220H928Z"/>
+      <path class="facplan-axis" d="M28 0V220M250 0V220M472 0V220M730 0V220M932 0V220"/>
+      <use xlink:href="#facplan-pier" x="28" y="28"/>
+      <use xlink:href="#facplan-pier" x="250" y="28"/>
+      <use xlink:href="#facplan-pier" x="472" y="28"/>
+      <use xlink:href="#facplan-pier" x="730" y="28"/>
+      <use xlink:href="#facplan-pier" x="932" y="28"/>
+      <path class="facplan-dim" d="M18 12H942M28 5V20M250 5V20M472 5V20M730 5V20M932 5V20"/>
+      <path class="facplan-edge" d="M24 16L32 8M246 16L254 8M468 16L476 8M726 16L734 8M928 16L936 8"/>
+    </g>
+    <g id="facplan-dims" class="facplan-type facplan-micro">
+      <path d="M113 0H165M335 0H387M575 0H627M805 0H857" stroke="white" stroke-width="11"/>
+      <text x="139" y="3.5">14′-4″</text><text x="361" y="3.5">14′-4″</text>
+      <text x="601" y="3.5">16′-8″</text><text x="831" y="3.5">13′-0″</text>
+    </g>
+    <!-- Door origin is the hinge, with the open leaf projecting up the sheet. -->
+    <g id="facplan-door">
+      <path d="M1-53A53 53 0 0 1 54 0" class="facplan-line"/>
+      <path class="facplan-frame" d="M0 0V-53H2V0ZM-1 0H3V8H-1ZM53 0H56V8H53Z"/>
+      <path class="facplan-line" d="M3 4H53" stroke-dasharray="3 3"/>
+      <path class="facplan-edge" d="M2-48H4V-44"/>
+    </g>
+    <g id="facplan-chair" class="facplan-fit">
+      <rect x="-13" y="-13" width="26" height="26" rx="5"/>
+      <rect x="-10" y="-9" width="20" height="19" rx="3"/>
+      <path d="M-12-9Q0-13 12-9M-10 8H-13M10 8H13" class="facplan-line"/>
+    </g>
+    <g id="facplan-stool" class="facplan-line">
+      <path d="M0-13V13M-11-6L11 6M-11 6L11-6"/>
+      <circle r="10" class="facplan-fit"/><circle r="7.5"/>
+    </g>
+    <g id="facplan-exam-table" class="facplan-fit">
+      <rect width="39" height="94" rx="4"/>
+      <rect x="3" y="3" width="33" height="31" rx="3"/>
+      <rect x="3" y="37" width="33" height="41" rx="2"/>
+      <rect x="6" y="80" width="27" height="11" rx="1.5"/>
+      <rect x="6" y="6" width="27" height="12" rx="3" fill="#fff"/>
+      <path class="facplan-line" d="M0 45H-3V69H0M39 45H42V69H39M13 94V97H26V94"/>
+    </g>
+    <g id="facplan-basin" class="facplan-fit">
+      <rect width="21" height="27" x="-10.5" y="-13.5" rx="3" fill="#fff"/>
+      <rect width="16" height="22" x="-8" y="-11" rx="6"/>
+      <circle cx="-2" cy="0" r="1.5"/>
+      <path d="M10-2H4V2H10ZM11-6H7M11 6H7"/>
+    </g>
+    <g id="facplan-counter">
+      <path d="M0 0H32V130H0Z" class="facplan-fit"/>
+      <path class="facplan-line" d="M3 0V130M0 35H32M0 88H32M29 0V130M26 35H7V88H26" stroke-dasharray="5 3"/>
+      <path class="facplan-line" d="M-3 9V24M-3 46V60M-3 101V114M26 44V76M23 60H27"/>
+      <use xlink:href="#facplan-basin" x="16" y="109"/>
+    </g>
+    <g id="facplan-room-fit">
+      <use xlink:href="#facplan-exam-table" x="15" y="13"/>
+      <use xlink:href="#facplan-chair" transform="translate(122 168) rotate(180)"/>
+      <path class="facplan-line" d="M7 16V49M4 24H10M4 42H10M2 13H5V53H2ZM43 0V4H53V0"/>
+      <path class="facplan-fit" d="M73 158H95V184H73Z"/>
+      <path class="facplan-line" d="M76 161H92V181H76ZM81 154H87V158H81Z"/>
+    </g>
+    <g id="facplan-room-right">
+      <use xlink:href="#facplan-counter" x="182" y="43"/>
+      <use xlink:href="#facplan-stool" x="156" y="58"/>
+      <path class="facplan-line" d="M170 188V183H190V188M195 188V181H207V188"/>
+    </g>
+    <g id="facplan-shelf">
+      <path class="facplan-fit" d="M0 0H30V108H0Z"/>
+      <path class="facplan-line" d="M0 36H30M0 72H30M0 0L30 36L0 72L30 108M30 0L0 36L30 72L0 108"/>
+      <path class="facplan-line" d="M3 0V108M27 0V108"/>
+    </g>
+    <g id="facplan-desk">
+      <path class="facplan-fit" d="M0 0H106V32H0Z"/>
+      <path class="facplan-line" d="M2 3H104M12 32V28H96V32M36 5H70V8H36ZM46 10H60M53 8V10M41 18H65V25H41Z"/>
+      <ellipse class="facplan-line" cx="71" cy="21" rx="2.5" ry="4"/>
+      <use xlink:href="#facplan-chair" transform="translate(53 52) rotate(180)"/>
+    </g>
+    <g id="facplan-flight">
+      <path class="facplan-line" d="M0 0H65V116H0ZM0 12H65M0 24H65M0 36H65M0 48H65M0 60H65M0 72H65M0 84H65M0 96H65M0 108H65"/>
+      <path class="facplan-edge" d="M4-10V118M61-10V118"/>
+    </g>
+  </defs>
+  <rect width="960" height="540" fill="#fff"/>
+  <use xlink:href="#facplan-shell"/>
+  <use xlink:href="#facplan-shell" transform="translate(0 540) scale(1 -1)"/>
+  <use xlink:href="#facplan-dims" y="12"/>
+  <use xlink:href="#facplan-dims" y="528"/>
+  <use xlink:href="#facplan-glass" x="89" y="28"/>
+  <use xlink:href="#facplan-glass" x="311" y="28"/>
+  <use xlink:href="#facplan-glass" x="551" y="28"/>
+  <use xlink:href="#facplan-glass" x="89" y="512"/>
+  <use xlink:href="#facplan-glass" x="551" y="512"/>
+  <use xlink:href="#facplan-glass" x="781" y="512"/>
+  <!-- Upper row and the enclosed return stair. -->
+  <path class="facplan-wall" d="M0 220H44V228H0M99 220H266V228H99ZM321 220H641V228H321ZM711 220H849V228H711ZM904 220H960V228H904Z"/>
+  <use xlink:href="#facplan-door" x="44" y="220"/>
+  <use xlink:href="#facplan-door" x="266" y="220"/>
+  <use xlink:href="#facplan-door" transform="translate(710 220) scale(-1.26 1.26)"/>
+  <use xlink:href="#facplan-door" transform="translate(904 220) scale(-1 1)"/>
+  <use xlink:href="#facplan-room-fit" x="32" y="32"/>
+  <use xlink:href="#facplan-room-right" x="32" y="32"/>
+  <use xlink:href="#facplan-room-fit" x="254" y="32"/>
+  <use xlink:href="#facplan-room-right" x="254" y="32"/>
+  <g transform="translate(476 32)">
+    <use xlink:href="#facplan-exam-table" transform="translate(22 15) scale(1.12 1.1)"/>
+    <use xlink:href="#facplan-stool" x="94" y="46"/>
+    <path class="facplan-fit" d="M218 40H250V110H218Z"/>
+    <path class="facplan-line" d="M221 40V110M218 72H250M247 40V110M215 50V62M215 87V99"/>
+    <use xlink:href="#facplan-basin" x="234" y="91"/>
+    <use xlink:href="#facplan-chair" transform="translate(42 168) rotate(180)"/>
+    <use xlink:href="#facplan-chair" transform="translate(75 168) rotate(180)"/>
+    <path class="facplan-fit" d="M2 75H8V110H2ZM21 0V6H64V0Z"/>
+    <path class="facplan-line" d="M10 5V138H119V123M119 62V4" stroke-dasharray="6 4"/>
+    <path class="facplan-line" d="M123 0V5H147V0M125 5V9H145V5M112 188V182H136V188"/>
+  </g>
+  <g transform="translate(734 32)">
+    <path class="facplan-line" d="M0 93H43M43 0V93M0 0L43 93M43 0L0 93"/>
+    <path class="facplan-wall" d="M43 0H50V100H0V93H43Z"/>
+    <use xlink:href="#facplan-flight" transform="translate(54 36) scale(1 .77)"/>
+    <use xlink:href="#facplan-flight" transform="translate(125 36) scale(1 .77)"/>
+    <path class="facplan-frame" d="M119 36H125V129H119Z"/>
+    <path d="M86 141V21H157V118" class="facplan-edge"/>
+    <path d="M81 60L86 51L91 60M152 109L157 118L162 109" class="facplan-edge"/>
+    <text class="facplan-type facplan-small" x="86" y="153">UP</text>
+    <text class="facplan-type facplan-small" x="37" y="174">STAIR B</text>
+    <path d="M54 79L119 65V74L54 88Z" stroke="#728694" fill="white" stroke-width="1.1"/>
+  </g>
+  <!-- Corridor walls, returns and recessed handrails. -->
+  <path class="facplan-wall" d="M0 312H44V320H0M99 312H266V320H99ZM321 312H488V320H321ZM543 312H746V320H543ZM801 312H960V320H801Z"/>
+  <path class="facplan-line" d="M111 229V233H253V229M332 229V233H629V229M720 229V233H838V229M112 311V307H253V311M332 311V307H476V311M555 311V307H734V311M813 311V307H925V311"/>
+  <path class="facplan-axis" d="M26 270H376M584 270H934"/>
+  <text class="facplan-type facplan-room" x="480" y="276" style="letter-spacing:2px">CORRIDOR 200</text>
+  <path class="facplan-dim" d="M9 228V312M5 232L13 224M5 316L13 308M951 228V312M947 232L955 224M947 316L955 308"/>
+  <g class="facplan-type facplan-micro">
+    <text transform="translate(20 270) rotate(-90)">5′-5″</text>
+    <text transform="translate(945 270) rotate(-90)">5′-5″</text>
+  </g>
+  <!-- Lower row. The room furniture follows the corridor-facing entry. -->
+  <use xlink:href="#facplan-door" transform="translate(44 320) scale(1 -1)"/>
+  <use xlink:href="#facplan-door" transform="translate(266 320) scale(1 -1)"/>
+  <use xlink:href="#facplan-door" transform="translate(488 320) scale(1 -1)"/>
+  <use xlink:href="#facplan-door" transform="translate(746 320) scale(1 -1)"/>
+  <g transform="translate(32 320)">
+    <use xlink:href="#facplan-desk" transform="translate(14 188) scale(1 -1)"/>
+    <path class="facplan-fit" d="M0 70H30V156H14V188H0Z"/>
+    <path class="facplan-line" d="M3 74V184H12M1 95H29M1 121H29M1 150H29"/>
+    <use xlink:href="#facplan-chair" transform="translate(187 67) rotate(90)"/>
+    <use xlink:href="#facplan-chair" transform="translate(187 108) rotate(90)"/>
+    <circle class="facplan-fit" cx="152" cy="158" r="16"/>
+    <circle class="facplan-line" cx="152" cy="158" r="13"/>
+    <path class="facplan-line" d="M103 0V5H157V0M112 5V8H147V5"/>
+  </g>
+  <g transform="translate(254 320)">
+    <use xlink:href="#facplan-shelf" x="0" y="79"/>
+    <use xlink:href="#facplan-shelf" transform="translate(32 188) rotate(-90) scale(1 1.36)"/>
+    <use xlink:href="#facplan-shelf" transform="translate(184 1) scale(1 1.39)"/>
+    <path class="facplan-fit" d="M89 6H159V36H89ZM94 9H121V33H94ZM127 9H154V33H127Z"/>
+    <path class="facplan-line" d="M86 9V33M162 9V33M88 37H160"/>
+  </g>
+  <use xlink:href="#facplan-room-fit" transform="translate(476 508) scale(1 -1)"/>
+  <use xlink:href="#facplan-room-right" transform="translate(512 508) scale(1 -1)"/>
+  <g transform="translate(734 320)">
+    <use xlink:href="#facplan-desk" transform="translate(194 11) rotate(90)"/>
+    <path class="facplan-fit" d="M0 85H32V188H0Z"/>
+    <use xlink:href="#facplan-basin" transform="translate(16 110) rotate(180)"/>
+    <path class="facplan-line" d="M3 134H31M3 158H31M28 85V187"/>
+    <circle class="facplan-fit" cx="87" cy="130" r="28"/>
+    <use xlink:href="#facplan-chair" transform="translate(87 90)"/>
+    <use xlink:href="#facplan-chair" transform="translate(87 170) rotate(180)"/>
+    <use xlink:href="#facplan-chair" transform="translate(47 130) rotate(-90)"/>
+    <use xlink:href="#facplan-chair" transform="translate(127 130) rotate(90)"/>
+    <text x="164" y="164" class="facplan-type facplan-small">STAFF</text>
+  </g>
+  <g class="facplan-type facplan-no">
+    <text x="139" y="123">201</text><text x="361" y="123">202</text><text x="601" y="123">203</text>
+    <text x="139" y="410">204</text><text x="361" y="410">205</text><text x="601" y="410">206</text>
+  </g>
+  <g class="facplan-type facplan-room">
+    <text x="139" y="145">EXAM</text><text x="361" y="145">EXAM</text><text x="601" y="145">TREATMENT</text>
+    <text x="139" y="432">CONSULT</text><text x="361" y="432">CLEAN SUPPLY</text><text x="601" y="432">EXAM</text>
+  </g>
+</svg>
+          </div>
+          <div class="fac-key">
+            <span id="fac-key-active"></span>
+            <span>Unmarked</span>
+            <span class="fac-count"></span>
+          </div>
+        </div>
+        <div class="fac-panel">
+          <div class="fac-role" id="fac-role"></div>
+          <h3 id="fac-selection" aria-live="polite"></h3>
+          <div id="fac-edit">
+            <label id="fac-kind-label" hidden>Impact type
+              <select id="fac-kind">
+                <option value="restricted">Restricted access</option>
+                <option value="disruption">Disruption</option>
+                <option value="work">Work area</option>
+              </select>
+            </label>
+            <label><span id="fac-window-label">Available window</span> · PT
+              <select id="fac-window">
+                <option>Tue, Jan 12 · 1–4 PM</option>
+                <option>Wed, Jan 13 · 6–9 AM</option>
+                <option>Sat, Jan 16 · 8 AM–noon</option>
+              </select>
+            </label>
+            <label><span id="fac-note-label">Access notes</span>
+              <textarea id="fac-note" rows="2" maxlength="180" aria-describedby="fac-sample-note" spellcheck="false"></textarea>
+            </label>
+            <button type="button" class="btn teal" id="fac-preview"><span>Preview availability</span> <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <div id="fac-result" hidden>
+            <div class="fac-outcome"><strong id="fac-state"></strong><span id="fac-result-label"></span></div>
+            <strong id="fac-when"></strong>
+            <p id="fac-message"></p>
+            <p id="fac-context"></p>
+            <button type="button" class="text-link" id="fac-back"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg> Edit example</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="fac-sample-note">Fictional clinic. Use sample details only. Changes stay in this tab and no notices are sent.</p>
+  </div>
+</section>
 <section class="review-preview dark" id="pre-submittal" aria-labelledby="review-title">
   <div class="wrap">
     <div class="review-intro">
@@ -4470,6 +4863,7 @@ footer .wrap{font-size:14px;gap:19px}
 <div class="rolecopy" aria-live="polite"><h3 id="teamtitle"></h3><p id="teamtext"></p><ul id="teamlist"></ul>
   <div class="team-actions">
     <button class="btn teal" id="teamLookahead" data-open-schedule aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="16.5" rx="2"/><path d="M7 2v5M17 2v5M3 9h18M6 13h5m1 4h5"/></svg> Try the 3-week look-ahead</button>
+    <a class="btn teal" id="teamFacility" href="#facility" hidden><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V6l9-3v18m0-12h7v12M7 9h2m-2 4h2m-2 4h2m7-4h1m-1 4h1"/></svg> Try the facility dashboard</a>
     <a class="text-link" id="teamlink" href="#workflows"><span>See the RFI example</span> <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </div>
 </div>
@@ -6304,7 +6698,7 @@ SOFTWARE.
       ['Check the sheet and revision behind the question.','Return submittals or approve them with comments.','Keep the response with the project record.'],0,3],
     ['Coordinate work around occupied spaces.',
       'With the optional Facility Dashboard, see scheduled work and disruptions across the projects you can access at one facility.',
-      ['Check the 14-day calendar for overlapping work.','Let designated representatives mark available rooms.','Read progress updates for specific areas on the plan.'],1,0],
+      ['Check the 14-day calendar for overlapping work.','Let designated representatives mark available rooms.','See contractor impact notices on the floor plan.'],1,0],
     ['Know what’s ready before the site visit.',
       'Open the exact area the contractor submitted for inspection. Record the outcome against the requested scope so the team knows what needs follow-up.',
       ['Review the marked area and requested date.','Record a result for the assigned inspection.','Find the inspection again from the plan layer.'],1,2]
@@ -6315,6 +6709,7 @@ SOFTWARE.
     const [title, body, bullets, story] = roles[id];
     setSelection('[data-team]', id);
     $('#teamLookahead').hidden = id !== 0;
+    $('#teamFacility').hidden = id !== 2;
     write('#teamtitle', title);
     write('#teamtext', body);
     $('#teamlist').replaceChildren(...bullets.map(text => {
@@ -6959,6 +7354,131 @@ SOFTWARE.
     }catch{$('draftStatus').textContent='Could not create the PNG. The marks are still available.'}
     finally{URL.revokeObjectURL(url)}
   };
+})();
+(() => {
+  'use strict';
+  const demo = document.querySelector('#facility');
+  const get = id => demo.querySelector('#fac-' + id);
+  const map = demo.querySelector('.fac-map');
+  const kind = get('kind');
+  const time = get('window');
+  const note = get('note');
+  const defaults = {
+    available: 'Check in at the east desk. Return the space to clinic staff by the end of the window.',
+    restricted: 'Ceiling tile replacement. Keep the marked space closed during overhead work.',
+    disruption: 'Expect intermittent drilling noise during installation of overhead supports.',
+    work: 'Replace ceiling diffusers in the marked area. Check in with the site lead before entry.'
+  };
+  const rooms = [
+    ['201','Exam',32,32,214,188], ['202','Exam',254,32,214,188], ['203','Treatment',476,32,250,188],
+    ['200','Corridor',0,228,960,84],
+    ['204','Consult',32,320,214,188], ['205','Clean supply',254,320,214,188], ['206','Exam',476,320,250,188]
+  ];
+  let impact, picks, windows, notes, result;
+  const controls = rooms.map(([id,name,x,y,w,h])=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'fac-pick';
+    button.dataset.room = id;
+    button.setAttribute('aria-label', name + ' ' + id);
+    button.title = name + ' ' + id;
+    Object.assign(button.style,{top:y/5.4+'%',height:h/5.4+'%'});
+    button.addEventListener('click',()=>{
+      result = false;
+      const selected = picks[Number(impact)];
+      if (impact) picks[1] = new Set([id]);
+      else if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+      render();
+    });
+    map.append(button);
+    return button;
+  });
+  // On phones, crop the stair and staff area while retaining the full selectable wing.
+  const small = matchMedia('(max-width:560px)');
+  function fitPlan(){
+    const width = small.matches ? 744 : 960;
+    const drawing = map.querySelector('svg');
+    drawing.setAttribute('viewBox','0 0 '+width+' 540');
+    drawing.setAttribute('width',String(width));
+    drawing.querySelector('text.facplan-room').setAttribute('x',String(width/2));
+    controls.forEach((button,i)=>{
+      const [, , x, , w] = rooms[i];
+      button.style.left = (x*100/width)+'%';
+      button.style.width = (Math.min(w,width-x)*100/width)+'%';
+    });
+  }
+  small.addEventListener('change',fitPlan);
+  fitPlan();
+  const layer = () => impact ? kind.value : 'available';
+  const render = () => {
+    const selected = picks[Number(impact)];
+    const count = selected.size;
+    const labels = rooms.filter(([id])=>selected.has(id)).map(([id,name])=>name+' '+id);
+    const current = layer();
+    const type = impact ? kind.selectedOptions[0].text : 'Room availability';
+    demo.dataset.layer = current;
+    get('open').setAttribute('aria-pressed',String(!impact));
+    get('impact').setAttribute('aria-pressed',String(impact));
+    get('tip').textContent = impact ? 'Choose one space affected by the work.' : 'Select one or more spaces on the plan.';
+    get('key-active').textContent = type;
+    demo.querySelector('.fac-count').textContent = count+' selected';
+    let marker = 0;
+    controls.forEach(button=>{
+      const active = selected.has(button.dataset.room);
+      button.setAttribute('aria-pressed',String(active));
+      button.dataset.pin = active ? String(++marker) : '';
+    });
+    get('role').textContent = result ? (impact ? 'Facility review' : 'Team view') : (impact ? 'Contractor · Floor plan impacts' : 'Facility representative');
+    get('selection').textContent = labels.length ? labels.join(' · ') : 'Select a space';
+    get('edit').hidden = result;
+    get('result').hidden = !result;
+    get('kind-label').hidden = !impact;
+    get('window-label').textContent = impact ? 'Work window' : 'Available window';
+    get('note-label').textContent = impact ? 'Work and access notes' : 'Access notes';
+    time.selectedIndex = windows[Number(impact)];
+    note.value = notes[current];
+    get('preview').disabled = count===0;
+    get('preview').querySelector('span').textContent = impact ? 'Preview impact notice' : 'Preview availability';
+    if (!result) return;
+    get('state').textContent = impact ? 'Pending review' : 'Upcoming';
+    get('result-label').textContent = type;
+    get('when').textContent = time.selectedOptions[0].text+' PT';
+    get('message').textContent = note.value.trim() || 'No notes added.';
+    get('context').textContent = impact
+      ? 'The facility team sees the contractor’s highlight on its floor plan. Work authorization is a separate step.'
+      : 'The team can see this window on the floor plan and 14-day calendar. Entry still requires facility clearance.';
+  };
+  function reset(){
+    impact = result = false;
+    picks = [new Set(['201','202']), new Set(['203'])];
+    windows = [0,2];
+    notes = {...defaults};
+    kind.value = 'restricted';
+    render();
+  }
+  get('reset').addEventListener('click',reset);
+  for(const id of ['open','impact']) get(id).addEventListener('click',()=>{
+    impact = id==='impact';
+    result = false;
+    render();
+  });
+  kind.addEventListener('change',render);
+  time.addEventListener('change',()=>{ windows[Number(impact)] = time.selectedIndex; });
+  note.addEventListener('input',()=>{ notes[layer()] = note.value; });
+  get('preview').addEventListener('click',()=>{
+    result = true;
+    render();
+    get('selection').setAttribute('tabindex','-1');
+    get('selection').focus({preventScroll:true});
+    if (get('selection').getBoundingClientRect().top < 0) get('selection').scrollIntoView({block:'center'});
+  });
+  get('back').addEventListener('click',()=>{
+    result = false;
+    render();
+    (impact ? kind : time).focus({preventScroll:true});
+  });
+  reset();
 })();</script>
 </body>
 </html>
